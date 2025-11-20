@@ -1,0 +1,90 @@
+
+consultar APN
+AT+CGDCONT?
+
+
+
+
+configuração da apn
+
+oktor / vivo
+AT+CGDCONT=1,"IP","oktor.m2m.vivo.com.br"
+
+
+1nce
+AT+CGDCONT=1,"IP","iot.1nce.net"
+
+salva
+AT&W
+
+
+e pode resetar e testar comandos via debug
+
+
+
+
+AT+CRESET
+
+
+
+
+
+Google sheets
+
+
+AT+CGPADDR=1
+
+AT+HTTPINIT
+
+AT+HTTPPARA="URL","https://script.google.com/macros/s/AKfycbxeAEkwl4vQvodUBdjaVbx-RYruHFLuJwBJccH2qvQ6m51HE-qsdohYboU5JJ54-qGNSA/exec?value1=46"
+
+AT+HTTPACTION=0
+
+AT+HTTPREAD=0,1024
+
+AT+HTTPTERM
+
+
+
+
+
+
+
+MQTT
+
+
+
+AT+CMQTTSTART
+AT+CMQTTACCQ=0,"dev01"
+
+AT+CMQTTCONNECT=0,"tcp://204.216.157.156:1883",60,1,"cznazario","nazario"
+
+AT+CMQTTTOPIC=0,10
+sub/teste/
+AT+CMQTTPAYLOAD=0,5
+12345
+AT+CMQTTPUB=0,1,60
+
+AT+CMQTTDISC=0,120
+AT+CMQTTREL=0
+AT+CMQTTSTOP
+
+
+
+
+
+OPERAÇÃO DO CÓDIGO
+
+colocar em "NL & CR"
+
+10 = parado
+90 = http
+500 = mqtt
+1000 = debug    
+# =  sai do debug
+2000 = reset do A7672SA
+
+
+
+
+
